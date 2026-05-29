@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subway Surfers</title>
+
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        #game{
+            width: 300px;
+            height: 500px;
+            border: 1px solid black;
+            margin: auto;
+            overflow: hidden;
+        }
+        #character{
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            position: relative;
+            top: 400px;
+            left: 100px;
+        }
+        #block{
+            width: 100px;
+            height: 100px;
+            background-color: black;
+            top: 500px;
+            position: relative;
+            animation: slide 1s infinite linear;
+        }
+        @keyframes slide{
+            0%{top: -100px};
+            100%{top: 500px};
+        }
+        #left, #right{
+            width: 50%;
+            position: absolute;
+            height: 500px;
+        }
+        #right{
+            left: 50%;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="game">
+        <div id="left"></div>
+        <div id="right"></div>
+        <div id="character"></div>
+        <div id="block"></div>
+    </div>
+
+    <script>
+        const character = document.querySelector("#character");
+        const block = document.querySelector("#block");
+        let counter = 0;
+
+        block.addEventListener("animationiteration", () => {
+            let random = Math.floor(Math.random() * 3);
+            block.style.left = random * 100 + "px";
+            counter += 1;
+        });
+        document.getElementById("left").addEventListener("touchstart", moveLeft);
+        document.getElementById("right").addEventListener("touchstart", moveRight);
+
+        function moveLeft(){
+            let characterLeft = parseInt(window.getComputedStyle(character).getPropertyValue("left"));
+            characterLeft -= 100;
+
+            if (characterLeft >= 0){
+                
+                character.style.left = characterLeft + "px";
+            }
+
+        }
+        function moveRight(){
+            let characterLeft = parseInt(window.getComputedStyle(character).getPropertyValue("left"));
+            characterLeft += 100;
+            
+            if (characterLeft < 300){
+                
+                character.style.left = characterLeft + "px";
+            }
+
+        }
+        document.addEventListener("keydown", function(e){
+            if(e.key === "ArrowLeft"){
+                moveLeft();
+            }
+            else if(e.key === "ArrowRight"){
+                moveRight();
+            }
+        })
+
+        setInterval(function(){
+            let characterTop = parseInt(window.getComputedStyle(character).getPropertyValue("left"));
+            let blockLeft = parseInt(window.getComputedStyle(block).getPropertyValue("left"));
+            let blockTop = parseInt(window.getComputedStyle(block).getPropertyValue("top"));
+            if (blockLeft === characterTop && blockTop > 200 && blockTop < 400){
+                alert("Game Over! Score: " + counter);
+                block.style.animation = "none";
+            }
+        }, 10)
+    </script>
+</body>
+</html>
